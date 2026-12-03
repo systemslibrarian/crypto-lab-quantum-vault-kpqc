@@ -18,7 +18,7 @@ import {
   updateRetrieveTitle,
 } from './ui/panel';
 import { animateSealPipeline, animateOpenPipeline } from './ui/pipeline-ui';
-import { revealMessage, showGibberish } from './ui/reveal';
+import { showGibberish } from './ui/reveal';
 import { qs, byId } from './ui/dom';
 import { sleep } from './crypto/utils';
 import { setLang, getLang, t } from './i18n';
@@ -185,6 +185,7 @@ async function init(): Promise<void> {
     const pipelineArea = qs<HTMLElement>(panelEl, '#pipeline-area');
     const resultEl = qs<HTMLElement>(panelEl, '#retrieve-result');
 
+    resultEl.replaceChildren();
     const sealedBox = deserializeSealedBox(state.boxes[boxNumber]);
 
     // Run crypto first (determines pipeline animation outcome)
@@ -204,15 +205,12 @@ async function init(): Promise<void> {
 
       const msgEl = document.createElement('div');
       msgEl.className = 'result-box result-success reveal-text';
-      msgEl.setAttribute('aria-live', 'polite');
-      resultEl.replaceChildren(msgEl);
-
-      await revealMessage(msgEl, result.message);
+      msgEl.textContent = result.message;
 
       const infoEl = document.createElement('p');
       infoEl.className = 'result-info';
       infoEl.textContent = `${result.validShareCount} ${t('thresholdMet')}`;
-      resultEl.appendChild(infoEl);
+      resultEl.replaceChildren(msgEl, infoEl);
     } else {
       updateRetrieveTitle(panelEl, `Box ${boxNumber} — ${t('accessDenied')}`);
 

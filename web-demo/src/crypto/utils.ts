@@ -20,7 +20,7 @@ export function fromBase64(b64: string): Uint8Array {
 export const encode = (str: string): Uint8Array => new TextEncoder().encode(str);
 
 export const decode = (bytes: ArrayBuffer | Uint8Array): string =>
-  new TextDecoder().decode(bytes);
+  new TextDecoder('utf-8', { ignoreBOM: true }).decode(bytes);
 
 export const sleep = (ms: number): Promise<void> =>
   new Promise(r => setTimeout(r, ms));

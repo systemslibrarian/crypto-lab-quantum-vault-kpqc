@@ -114,11 +114,12 @@ export async function animateOpenPipeline(
   container.innerHTML = createPipelineHTML(OPEN_STEPS);
   const validCount = visual.shareStatus.filter(Boolean).length;
   const enough = validCount >= 2;
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
   // Step 1 — HAETAE verify (integrity gate)
   setStep(container, 'haetae', 'active');
   narrate(container, 'narrHaetaeVerify');
-  await sleep(650);
+  if (!reduceMotion) await sleep(650);
   if (!visual.signatureValid) {
     setStep(container, 'haetae', 'failed');
     setStepSub(container, 'haetae', '✗');
@@ -134,7 +135,7 @@ export async function animateOpenPipeline(
   // Step 2 — SMAUG-T unlock (per-keyholder). Show amber for slots that failed.
   setStep(container, 'smaug', 'active');
   narrate(container, 'narrSmaugUnlock');
-  await sleep(650);
+  if (!reduceMotion) await sleep(650);
   if (enough) {
     setStep(container, 'smaug', 'done');
     setStepSub(container, 'smaug', `${validCount} ✓`);
@@ -152,7 +153,7 @@ export async function animateOpenPipeline(
   // Step 3 — Shamir reconstruct (real key-strip re-forms or shows a candidate)
   setStep(container, 'shamir', 'active');
   narrate(container, 'narrShamirRecon');
-  await sleep(500);
+  if (!reduceMotion) await sleep(500);
   if (visual.reconstructedKey) {
     const vizEl = viz(container);
     if (vizEl) {
@@ -177,7 +178,7 @@ export async function animateOpenPipeline(
   // Step 4 — AES-256-GCM decrypt
   setStep(container, 'aes', 'active');
   narrate(container, 'narrAesDecrypt');
-  await sleep(500);
+  if (!reduceMotion) await sleep(500);
   setStep(container, 'aes', visual.aesAuthenticated ? 'done' : 'failed');
   if (!visual.aesAuthenticated) {
     const narration = container.querySelector<HTMLElement>('#pipeline-narration');

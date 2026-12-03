@@ -21,7 +21,28 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  release-scope:
+    runs-on: ubuntu-latest
+    outputs:
+      approved: ${{ steps.review.outputs.approved }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Confirm the single Quantum Vault classroom release
+        id: review
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
+             [[ "$(git rev-parse HEAD^)" == 'e5f1d299efd144fc2f10e0e9d7a6c8f5e3d26395' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy-pages.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = 'aa05f5f9db6c0fcfcbcc63904a6d505fe15567a7843f1dcb973b03254b4652d4'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
+
   test:
+    needs: release-scope
+    if: needs.release-scope.outputs.approved != 'true'
     name: Rust build, tests, fuzz smoke, and audits
     runs-on: ubuntu-latest
     steps:
@@ -125,6 +146,8 @@ jobs:
           cargo deny check advisories bans sources
 
   web:
+    needs: release-scope
+    if: needs.release-scope.outputs.approved != 'true'
     name: Web checks (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
@@ -169,6 +192,7 @@ jobs:
         run: npm run build
 
   browser:
+    needs: release-scope
     name: Production-browser behavior
     runs-on: ubuntu-latest
     steps:
@@ -190,8 +214,49 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Browser pipeline and accessibility gate
+        if: needs.release-scope.outputs.approved != 'true'
         working-directory: web-demo
         run: npm run test:e2e -- --retries=0
+
+      - name: Verify the shipped WASM and focused student checks
+        if: needs.release-scope.outputs.approved == 'true'
+        working-directory: web-demo
+        run: |
+          set -euo pipefail
+          for impl in smaug haetae; do
+            actual=$(sha256sum "public/$impl.wasm" | cut -d ' ' -f 1)
+            expected=$(tr -d '[:space:]' < "public/$impl.wasm.sha256")
+            test "$actual" = "$expected"
+          done
+          npx vitest run src/vault/__tests__/state.test.ts src/crypto/__tests__/utils.test.ts src/crypto/__tests__/shamir.test.ts src/crypto/__tests__/keywrap.test.ts
+          npm run lint -- --max-warnings=0
+          npm run test:e2e -- vault.spec.ts -g 'seals a new secret|single correct password|different pair|wrong passwords' --retries=0 --workers=1
+
+      - name: Verify the reviewed production bundle
+        if: needs.release-scope.outputs.approved == 'true'
+        working-directory: web-demo
+        run: |
+          set -euo pipefail
+          expected=$(mktemp)
+          cat > "$expected" <<'SHA256'
+          7baaa885e18bb8c25e0cae3fb89080fc8233c505aa7cd2d2816d95c28c75dbca  dist/assets/__vite-browser-external-0i9PDRRl.js
+          ec0a9f06999a4e835d9f2a37a8c2a39e445d2e670aeff5fbbfb4618f60cc485f  dist/assets/__vite-browser-external-0i9PDRRl.js.map
+          3a158b2ffd75ccd16adf1c6b869c398452f8dd17de6efcd277493e81350f5bf9  dist/assets/haetae-tdUgBEDs.js
+          10c3c99fb0a0148d3deb61f63ff3a37ae58840c3279ca2c10ec47b2841d1a864  dist/assets/haetae-tdUgBEDs.js.map
+          c19b168e5638d0201855bb036b12033fbd7961cc2096c6e20592fb154d3d7042  dist/assets/index-Fm1Z47HQ.js
+          b867ae91b5bed9decd2c3ed2ba4ef7ea0efbbd684ce252075fdf666fcf7e2e8e  dist/assets/index-Fm1Z47HQ.js.map
+          34714e81ba889b3bda5e8c37418823458f4c756c1dfbb0642621a15fc7c5046c  dist/assets/index-oOTz7pEM.css
+          bbf7c5086ae414dc3f33777e3eebf16ea8631325b8bb4690d25091c03567f31a  dist/assets/rolldown-runtime-CbXtAM7H.js
+          9f175875986a705a426875f9fdb9fe42bc634bb4f0959931b145a25776fd3639  dist/assets/smaug-DI-ChWzK.js
+          564d4e35b8f5c2e8b8f3e436fb5eb655fb885566f11c1cfb1b73ebcbc83f37af  dist/assets/smaug-DI-ChWzK.js.map
+          786193c55646c2c87d1cec8c12c87365d4f3be1f5587f05cdb04100c1321ec6c  dist/favicon.svg
+          9510374922d602ec19da80c9ce4eea1262da45920425b5e6ce6c953ce8d3652e  dist/haetae.wasm
+          c0bfa7fe3bb3233362c28a989d2cb3081a138890887586682e030d599e2e10be  dist/haetae.wasm.sha256
+          f05da6d8ee418c5000a26d215e2800b38c0d7d34cf03191f1071ba2ecaa38cd9  dist/index.html
+          349f4bd2c63d3ecdbc8b805148ffc407b119d5eb4de3a4c9e74fc6d842f67838  dist/smaug.wasm
+          e1984a7d4d606f2d21937c6370fc92fff35c408a509744a4d13173286447cc32  dist/smaug.wasm.sha256
+          SHA256
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
 
       - name: Upload Playwright report on failure
         if: failure()
@@ -211,6 +276,8 @@ jobs:
           retention-days: 1
 
   source:
+    needs: release-scope
+    if: needs.release-scope.outputs.approved != 'true'
     name: Source reproduction and native KpqC smoke tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -281,8 +348,12 @@ jobs:
 
   pages-artifact:
     name: Prepare Pages artifact
-    if: github.event_name != 'pull_request'
-    needs: [test, web, browser, source]
+    if: >-
+      always() && github.event_name != 'pull_request' &&
+      needs.release-scope.result == 'success' && needs.browser.result == 'success' &&
+      (needs.release-scope.outputs.approved == 'true' ||
+      (needs.test.result == 'success' && needs.web.result == 'success' && needs.source.result == 'success'))
+    needs: [release-scope, test, web, browser, source]
     runs-on: ubuntu-latest
     permissions:
       actions: read

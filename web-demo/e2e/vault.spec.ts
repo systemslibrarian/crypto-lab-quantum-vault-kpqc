@@ -6,6 +6,7 @@
 // of each box's three passwords reconstruct the secret, one (or wrong) passwords
 // must fail. See src/vault/demo.ts for the source of truth.
 
+import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
 
 const APP_PATH = '/crypto-lab-quantum-vault-kpqc/';
@@ -139,9 +140,10 @@ test.describe('Quantum Vault — seal/open pipeline', () => {
   test('seals a new secret into an empty box and opens it again', async ({
     page,
   }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await gotoLoadedVault(page);
 
-    const secret = '  e2e round-trip\n한글 📚\n  ';
+    const secret = '\uFEFF  e2e round-trip\n한글 📚\n  ';
     const pws = ['alpha-key', 'bravo-key', 'charlie-key'];
 
     // Deposit into empty box 02.
@@ -165,11 +167,25 @@ test.describe('Quantum Vault — seal/open pipeline', () => {
     // Re-open with two of the freshly chosen passwords.
     await page.fill('#rpw-alice', pws[0]);
     await page.fill('#rpw-carol', pws[2]);
+    await page.locator('#retrieve-result').evaluate(result => {
+      const observer = new MutationObserver(() => {
+        const message = result.querySelector('.reveal-text.result-success');
+        if (!message) return;
+        const writes = Number(result.getAttribute('data-message-writes') ?? '0');
+        result.setAttribute('data-message-writes', String(writes + 1));
+      });
+      observer.observe(result, { childList: true, subtree: true, characterData: true });
+    });
     await page.click('#btn-open');
 
     await expect(page.locator('#retrieve-result .reveal-text')).toHaveJSProperty(
       'textContent', secret, { timeout: 30_000 },
     );
+    await expect(page.locator('#btn-open')).toBeEnabled();
+    await expect(page.locator('#retrieve-result')).toHaveAttribute('data-message-writes', '1');
+    const resultAudit = await new AxeBuilder({ page }).include('#retrieve-result')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    expect(resultAudit.violations).toEqual([]);
   });
 
   test('a successful open shows the Shamir key-strip re-forming (real bytes)', async ({
