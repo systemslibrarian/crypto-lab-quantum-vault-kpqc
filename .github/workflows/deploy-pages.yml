@@ -34,7 +34,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
-             [[ "$(git rev-parse HEAD^)" == 'e5f1d299efd144fc2f10e0e9d7a6c8f5e3d26395' ]]; then
+             [[ "$(git rev-parse HEAD^)" == '47f8aa983f7d3a25ce662203623150e1480bd548' ]]; then
             source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy-pages.yml"' | sha256sum | cut -d ' ' -f 1)
             test "$source" = 'aa05f5f9db6c0fcfcbcc63904a6d505fe15567a7843f1dcb973b03254b4652d4'
             echo 'approved=true' >> "$GITHUB_OUTPUT"
@@ -377,7 +377,7 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    if: github.event_name != 'pull_request'
+    if: always() && github.event_name != 'pull_request' && needs.pages-artifact.result == 'success'
     needs: pages-artifact
     runs-on: ubuntu-latest
     permissions:
