@@ -116,8 +116,8 @@ const strings: Record<string, { en: string; ko: string }> = {
                        ko: '여기서 기존 RSA를 썼다면?' },
   pqClassical:       { en: 'RSA / ECDH (classical)',  ko: 'RSA / ECDH (기존)' },
   pqPost:            { en: 'SMAUG-T (post-quantum)',  ko: 'SMAUG-T (양자내성)' },
-  pqClassicalBody:   { en: 'Quantum computers already exist. Q-Day would require a machine powerful and reliable enough to break deployed public-key systems such as RSA or ECDH. Someone who saves a box protected only by a vulnerable exchange today might then be able to open it.',
-                       ko: '양자 컴퓨터는 이미 존재합니다. Q-Day는 실제로 쓰이는 RSA나 ECDH를 깰 만큼 강력하고 안정적인 양자 컴퓨터가 등장하는 시점을 뜻합니다. 취약한 키 교환 방식만으로 보호된 상자를 지금 복사해 두면 그때 열 수 있을지도 모릅니다.' },
+  pqClassicalBody:   { en: 'Quantum computers already exist. Fault tolerance controls errors. Q-Day also requires the capacity and speed to break a deployed system such as RSA or ECDH in practice. Someone who saves a box protected only by a vulnerable exchange today might then be able to open it.',
+                       ko: '양자 컴퓨터는 이미 존재합니다. 내결함성은 계산 중 오류가 미치는 영향을 줄여 줍니다. Q-Day는 양자 컴퓨터가 실제로 쓰이는 RSA나 ECDH를 현실적인 시간 안에 깰 수 있는 규모와 속도까지 갖추는 시점입니다. 취약한 키 교환 방식만으로 보호된 상자를 지금 복사해 두면 그때 열 수 있을지도 모릅니다.' },
   pqPostBody:        { en: 'SMAUG-T’s security rests on module-lattice assumptions for which no efficient quantum attack is currently known. If those assumptions, parameters, and this implementation hold, a harvested box is intended to resist that attack class; this demo is not a guarantee.',
                        ko: 'SMAUG-T는 현재 효율적인 양자 공격이 알려지지 않은 모듈 격자 가정에 기반합니다. 그 가정과 매개변수 및 구현이 유지될 경우 수집된 상자는 해당 공격 유형에 견디도록 설계되었지만, 이 데모는 보장을 제공하지 않습니다.' },
   // Tamper demo
