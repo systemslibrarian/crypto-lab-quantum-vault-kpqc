@@ -230,3 +230,17 @@ requires analysis before it can be called exploitable.
 ## License
 
 MIT — see root [`LICENSE`](../LICENSE).
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **SMAUG-T construction reference.** Jung Hee Cheon et al. SMAUG (-T), Revisited: Timing-Secure, More Compact, Less Failure. IEEE Access, 2024, pp. 188386-188397. [doi:10.1109/ACCESS.2024.3511346](https://doi.org/10.1109/ACCESS.2024.3511346). The published construction reference; the team’s later specifications and implementation versions remain distinct.
+- **HAETAE construction reference.** Jung Hee Cheon et al. HAETAE: Shorter Lattice-Based Fiat-Shamir Signatures. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2024, pp. 25-75. [doi:10.46586/tches.v2024.i3.25-75](https://doi.org/10.46586/tches.v2024.i3.25-75). The published construction reference; the team’s later specifications and implementation versions remain distinct.
+- **AES-GCM mode.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). Defining mode specification for the authenticated-encryption step.
+- **Threshold secret sharing.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). Original construction reference for the threshold-sharing step.
+- **Password-based key derivation.** K. Moriarty (editor), B. Kaliski, A. Rusch. PKCS #5: Password-Based Cryptography Specification Version 2.1. RFC 8018, 2017. [doi:10.17487/RFC8018](https://doi.org/10.17487/RFC8018). Specification for PBKDF2, used in the password-protection step.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

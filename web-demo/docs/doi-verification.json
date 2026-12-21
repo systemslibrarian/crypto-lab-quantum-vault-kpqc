@@ -1,0 +1,115 @@
+{
+  "checkedUtc": "2026-12-21T11:43:31.594398+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "doi": "10.1109/ACCESS.2024.3511346",
+      "crossrefDoi": "10.1109/access.2024.3511346",
+      "title": "SMAUG (-T), Revisited: Timing-Secure, More Compact, Less Failure",
+      "authors": [
+        "Jung Hee Cheon",
+        "Hyeongmin Choe",
+        "Jungjoo Seo",
+        "Hyoeun Seong"
+      ],
+      "year": 2024,
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "venue": "IEEE Access",
+      "crossrefPages": "188386-188397",
+      "officialSource": "https://kpqc.cryptolab.co.kr/smaug-t",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/ACCESS.2024.3511346",
+      "editionNote": "Published construction reference listed by the scheme team. Later candidate specifications and the lab’s shipped WASM are separate artifacts; this bibliography check does not certify version/compiler equivalence or current security estimates.",
+      "catalogIdentityStatus": "Unresolved after bounded DOI and canonical-title searches; no catalog absence claim."
+    },
+    {
+      "catalogId": "CL9948",
+      "catalogRowAtCheck": 10213,
+      "doi": "10.46586/tches.v2024.i3.25-75",
+      "crossrefDoi": "10.46586/tches.v2024.i3.25-75",
+      "title": "HAETAE: Shorter Lattice-Based Fiat-Shamir Signatures",
+      "authors": [
+        "Jung Hee Cheon",
+        "Hyeongmin Choe",
+        "Julien Devevey",
+        "Tim Güneysu",
+        "Dongyeon Hong",
+        "Markus Krausz",
+        "Georg Land",
+        "Marc Möller",
+        "Damien Stehlé",
+        "MinJune Yi"
+      ],
+      "year": 2024,
+      "publisher": "Universitatsbibliothek der Ruhr-Universitat Bochum",
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "crossrefPages": "25-75",
+      "officialSource": "https://kpqc.cryptolab.co.kr/haetae",
+      "crossrefSource": "https://api.crossref.org/works/10.46586/tches.v2024.i3.25-75",
+      "editionNote": "Published construction reference listed by the scheme team. Later candidate specifications and the lab’s shipped WASM are separate artifacts; this bibliography check does not certify version/compiler equivalence or current security estimates."
+    },
+    {
+      "catalogId": "CL11469",
+      "catalogRowAtCheck": 35035,
+      "doi": "10.6028/NIST.SP.800-38D",
+      "crossrefDoi": "10.6028/nist.sp.800-38d",
+      "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "subtitle": [
+        "GaloisCounter Mode (GCM) and GMAC"
+      ],
+      "authors": [
+        "M J Dworkin"
+      ],
+      "editors": [],
+      "year": 2007,
+      "publisher": "National Institute of Standards and Technology",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
+      "note": "Crossref splits title/subtitle and omits the slash in GaloisCounter; the visible title follows the official NIST publication title.",
+      "crossrefTitle": [
+        "Recommendation for block cipher modes of operation :"
+      ]
+    },
+    {
+      "catalogId": "CL3920",
+      "catalogRowAtCheck": 4178,
+      "doi": "10.1145/359168.359176",
+      "title": "How to share a secret",
+      "authors": [
+        "Adi Shamir"
+      ],
+      "year": 1979,
+      "publisher": "Association for Computing Machinery (ACM)",
+      "venue": "Communications of the ACM",
+      "volume": "22",
+      "issue": "11",
+      "crossrefPages": "612-613",
+      "officialSource": "https://dl.acm.org/doi/10.1145/359168.359176",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/359168.359176",
+      "repositorySource": "https://dspace.mit.edu/entities/publication/91c51bfc-5678-409c-80c5-44ce8fcdbadf",
+      "editionNote": "The DOI identifies the November 1979 CACM article, pages 612–613. The MIT repository provides a separate May 1979 technical memo, MIT-LCS-TM-134, used only to corroborate title and author; no publisher-PDF equivalence inferred.",
+      "publisherLandingStatus": "Unavailable through the browsing tool; publisher-deposited Crossref metadata verified."
+    },
+    {
+      "catalogId": "CL21397",
+      "catalogRowAtCheck": 46197,
+      "doi": "10.17487/RFC8018",
+      "crossrefDoi": "10.17487/rfc8018",
+      "title": "PKCS #5: Password-Based Cryptography Specification Version 2.1",
+      "authors": [
+        "B. Kaliski",
+        "A. Rusch"
+      ],
+      "editors": [
+        "K. Moriarty"
+      ],
+      "year": 2017,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc8018",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8018",
+      "editionNote": "The RFC Editor lists K. Moriarty as editor before B. Kaliski and A. Rusch; Crossref deposits only the latter two as authors. Visible citation retains the official editor byline. The cited PBKDF2 specification remains distinct from later RFC updates."
+    }
+  ]
+}

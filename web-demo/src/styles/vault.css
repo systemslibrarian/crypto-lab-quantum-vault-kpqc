@@ -1941,3 +1941,23 @@ html[data-theme='dark'] .cl-hero-why-text{color:#ece7da;}
 @media (max-width: 640px) {
   .cl-hero-main { flex-basis: auto; min-width: 0; }
 }
+
+#further-reading, #further-reading * { box-sizing: border-box; }
+#further-reading {
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: #faf8f4;
+  color: #2a2520;
+  overflow-wrap: anywhere;
+}
+#further-reading h2 { margin-top: 0; }
+#further-reading ul { padding-left: 1.25rem; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: #145b52; text-decoration: underline; text-underline-offset: 0.12em; }
+
+html[data-theme='dark'] #further-reading { background: #211e17; color: #ece7da; }
+html[data-theme='dark'] #further-reading a { color: #c5e8df; }
