@@ -176,12 +176,13 @@
     else dedupeBanner();
   })();
 </script>
-    <main class="page-wrapper" id="main-content">
-
+    <!-- The content column: the hero, <main> with the exhibits, then Further
+         reading, Related demos and the verse, all on the same edges. -->
+    <div class="page-column">
       <!-- Fleet-standard hero: title block left, "why it matters" box right.
            Bilingual (data-en/data-ko) like the rest of the page; the brand name
            "Quantum Vault" is a proper noun and stays constant across locales. -->
-      <header class="cl-hero">
+      <div class="cl-hero">
         <div class="cl-hero-main">
           <h1 class="cl-hero-title">Quantum Vault</h1>
           <p class="cl-hero-sub"
@@ -198,7 +199,20 @@
              data-en="Two valid shares can open the vault, so it can tolerate one unavailable share. SMAUG-T is designed to protect the key-encapsulation step against quantum attacks. Keeping the message private also depends on AES-GCM, safe share handling, password protection of the keyholders&#39; keys, and the implementation. HAETAE provides the container signature for checking integrity under the verification key."
              data-ko="유효한 조각 두 개로 볼트를 열 수 있어 조각 하나를 사용할 수 없어도 됩니다. SMAUG-T는 키 캡슐화 단계에서 양자 공격에 대응하도록 설계되었습니다. 메시지의 기밀성은 AES-GCM, 조각의 안전한 관리, 키 보유자 키의 비밀번호 보호, 그리고 구현에도 달려 있습니다. HAETAE는 검증 키로 컨테이너의 무결성을 확인하는 데 사용하는 서명을 제공합니다.">Two valid shares can open the vault, so it can tolerate one unavailable share. SMAUG-T is designed to protect the key-encapsulation step against quantum attacks. Keeping the message private also depends on AES-GCM, safe share handling, password protection of the keyholders&#39; keys, and the implementation. HAETAE provides the container signature for checking integrity under the verification key.</p>
         </aside>
-      </header>
+      </div>
+
+    <main class="page-wrapper" id="main-content">
+
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#vault"><span class="exhibit-strip-num" aria-hidden="true">01</span> <span data-en="Vault wall" data-ko="보관함 벽">Vault wall</span></a></li>
+          <li><a class="exhibit-strip-item" href="#how-it-works"><span class="exhibit-strip-num" aria-hidden="true">02</span> <span data-en="How this box works" data-ko="이 상자의 작동 방식">How this box works</span></a></li>
+          <li><a class="exhibit-strip-item" href="#vault-management"><span class="exhibit-strip-num" aria-hidden="true">03</span> <span data-en="Vault management" data-ko="볼트 관리">Vault management</span></a></li>
+          <li><a class="exhibit-strip-item" href="#research-origin"><span class="exhibit-strip-num" aria-hidden="true">04</span> <span data-en="Research Origin" data-ko="연구 배경">Research Origin</span></a></li>
+          <li><a class="exhibit-strip-item" href="#go-deeper"><span class="exhibit-strip-num" aria-hidden="true">05</span> <span data-en="Go deeper" data-ko="더 깊이">Go deeper</span></a></li>
+        </ol>
+      </nav>
+
 
       <!-- Hint banner: shown on first load, dismissed after first visit -->
       <div class="hint-banner" id="hint-banner" role="status">
@@ -271,7 +285,7 @@
       </div>
 
       <!-- Vault wall: 9 safety deposit boxes (3×3) -->
-      <section class="vault-section" aria-labelledby="vault-wall-label">
+      <section class="vault-section" id="vault" aria-labelledby="vault-wall-label">
         <h2 id="vault-wall-label" class="sr-only">Vault — Safety Deposit Boxes</h2>
         <div class="vault-wall" id="vault-wall" role="group" aria-label="Safety deposit boxes"></div>
       </section>
@@ -290,7 +304,7 @@
            Each numbered sentence corresponds to one pipeline step; when you seal
            or open a box, the matching pipeline pill lights up with the same
            narration, so these four labels stop being opaque buzzwords. -->
-      <section class="kpqc-panel how-it-works" aria-labelledby="how-title">
+      <section class="kpqc-panel how-it-works" id="how-it-works" aria-labelledby="how-title">
         <h2 class="kpqc-panel-title" id="how-title">
           <span data-en="How this box works" data-ko="이 상자의 작동 방식">How this box works</span>
         </h2>
@@ -513,7 +527,7 @@
       </div>
 
       <!-- Vault management -->
-      <div class="reset-area">
+      <div class="reset-area" id="vault-management">
         <button class="btn-vault-action" id="btn-export-vault"
                 data-en="Export vault"
                 data-ko="볼트 내보내기">
@@ -537,7 +551,7 @@
       </div>
 
       <!-- Research Origin -->
-      <section class="kpqc-panel research-origin" aria-labelledby="research-origin-title">
+      <section class="kpqc-panel research-origin" id="research-origin" aria-labelledby="research-origin-title">
         <h2 class="kpqc-panel-title" id="research-origin-title">
           <span data-en="Research Origin" data-ko="연구 배경">Research Origin</span>
         </h2>
@@ -587,7 +601,7 @@
            so the first-scroll path stays: try a box → watch the pipeline → read
            the four-step story. These do/don't cards name alternatives (AES-CBC,
            RSA-PKCS1v1.5, …) a newcomer hasn't met yet, so they open on demand. -->
-      <details class="go-deeper">
+      <details class="go-deeper" id="go-deeper">
         <summary class="go-deeper-summary">
           <span data-en="Go deeper — when to use each primitive (and what breaks if you don’t)"
                 data-ko="더 깊이 — 각 기본 요소를 언제 쓰는지 (그리고 안 쓰면 무엇이 깨지는지)">
@@ -753,13 +767,11 @@
 
 <!-- END GENERATED RELATED DEMOS -->
 
-<footer class="related-footer" style="text-align:center; padding: 1.5rem; font-size: 0.85rem; margin-top: 2rem;">
-      <p style="margin:0;"
-         data-en="Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31"
-         data-ko="그런즉 너희가 먹든지 마시든지 무엇을 하든지 다 하나님의 영광을 위하여 하라. — 고린도전서 10:31">
-        Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
-      </p>
+    <footer class="scripture-footer">
+      <p data-en="So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31"
+         data-ko="그런즉 너희가 먹든지 마시든지 무엇을 하든지 다 하나님의 영광을 위하여 하라. — 고린도전서 10:31">So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

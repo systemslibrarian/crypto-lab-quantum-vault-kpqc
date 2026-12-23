@@ -164,12 +164,12 @@ export function watchPageErrors(page: Page): string[] {
 /**
  * Exactly one banner landmark.
  *
- * This lab declares `<header class="cl-topbar" role="banner">` and also a
- * `<header class="cl-hero">` — but the hero is INSIDE `<main class="page-wrapper"
- * id="main-content">`, which scopes it out of the banner role on its own, and
- * `index.html` additionally ships the newer `dedupeBanner()` that demotes any
- * un-scoped second `<header>` to `role="group"`. Asserting the OUTCOME rather
- * than either mechanism is what catches a change to that nesting.
+ * This lab declares `<header class="cl-topbar" role="banner">`. The hero is a
+ * `<div class="cl-hero">` above `<main class="page-wrapper" id="main-content">`
+ * in the shared page layout, so it is no banner, and `index.html` additionally
+ * ships the newer `dedupeBanner()` that demotes any un-scoped second `<header>`
+ * to `role="group"`. Asserting the OUTCOME rather than either mechanism is what
+ * catches a change to that markup.
  */
 export async function assertSingleBanner(page: Page): Promise<void> {
   const banners = await page.evaluate(() => {
@@ -604,9 +604,9 @@ export async function scan(page: Page, label: string): Promise<void> {
   //
   // The landmark four are still wanted because they are best-practice rather than
   // WCAG-tagged, so `withTags` alone does not reach them — and this page has the
-  // shape they catch: a sticky `<header role="banner">` above a
-  // `<main id="main-content">` that itself contains a `<header class="cl-hero">`
-  // with an `<aside class="cl-hero-why">` inside it.
+  // shape they catch: a sticky `<header role="banner">`, a hero carrying an
+  // `<aside class="cl-hero-why">` above `<main id="main-content">`, and the
+  // Further reading section and Related demos nav after it.
   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze()
   const landmarks = await new AxeBuilder({ page })
     .withRules([

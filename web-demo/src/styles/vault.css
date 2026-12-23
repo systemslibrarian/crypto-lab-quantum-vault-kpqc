@@ -53,10 +53,22 @@ body {
 }
 
 /* ---------- Layout ---------- */
-.page-wrapper {
+/* The content column. It holds the hero, <main> and, after <main>, Further
+   reading, Related demos and the verse, so all of them share these edges. */
+.page-column {
   width: 100%;
   max-width: 620px; /* Reduced from 780px for a more compact, focused view */
-  padding: 0 16px 48px;
+  padding: 0 16px;
+}
+
+.page-wrapper {
+  width: 100%;
+}
+
+/* The shared top bar spans the window, as in every lab; as a child of the
+   centring flex body it otherwise shrank to its content. */
+body > .cl-topbar {
+  align-self: stretch;
 }
 
 /* ---------- Hint Banner ---------- */
@@ -785,31 +797,6 @@ body {
   border-color: #c0392b;
 }
 
-/* ---------- Footer ---------- */
-.site-footer {
-  margin-top: 36px;
-  padding: 12px 0;
-  text-align: center;
-  font-size: 0.78rem;
-  color: #9a9490;
-  border-top: 1px solid #ddd9d2;
-  width: 100%;
-}
-
-/* Related-demos footer. Muted tone comes from the colour's own lightness, not
-   `opacity` (opacity would drag the links below the AA contrast threshold). */
-.related-footer {
-  color: #5c5650;
-}
-
-.related-footer a {
-  color: #0860c4;
-}
-
-.related-footer a:hover {
-  text-decoration: underline;
-}
-
 /* ==========================================================
    KR Redesign — Hint banner password table
    ========================================================== */
@@ -1474,8 +1461,8 @@ main.page-wrapper {
 
 /* ---- Mobile ≤ 480px ---- */
 @media (max-width: 480px) {
-  .page-wrapper {
-    padding: 0 12px 36px;
+  .page-column {
+    padding: 0 12px;
   }
   .vault-section {
     padding: 12px;
@@ -1782,11 +1769,6 @@ html[data-theme='dark'] .btn-vault-action:hover { color: #7faaee; border-color: 
 html[data-theme='dark'] .btn-vault-action.btn-danger:hover,
 html[data-theme='dark'] .btn-reset:hover { color: #ef6b62; border-color: #b4504a; }
 
-/* Footer */
-html[data-theme='dark'] .site-footer { color: #8a8276; border-top-color: #38332a; }
-html[data-theme='dark'] .related-footer { color: #b3ab9b; }
-html[data-theme='dark'] .related-footer a { color: #7faaee; }
-
 /* Hint password table */
 html[data-theme='dark'] .hint-box-num { color: #7faaee; }
 html[data-theme='dark'] .hint-passwords code { background: #1e2840; color: #9cc0f5; }
@@ -1910,7 +1892,7 @@ html[data-theme='dark'] .disclaimer-list li { color: #d6b34d; }
    Title/sub/desc/why-body use explicit foregrounds that pass axe contrast in
    BOTH the hanji (light) and warm-ink (dark) palettes. */
 /* The hero deliberately breaks out of the 620px reading column.
-   `.page-wrapper` caps content at 620px (588px inner), which is right for prose
+   `.page-column` caps content at 620px (588px inner), which is right for prose
    but cannot hold this two-column hero: `.cl-hero-main` carries a 320px
    min-width and `.cl-hero-why` a 240px one, so with the gap they need ~608px.
    The why-box therefore wrapped onto its own line at EVERY viewport size and
@@ -1942,22 +1924,122 @@ html[data-theme='dark'] .cl-hero-why-text{color:#ece7da;}
   .cl-hero-main { flex-basis: auto; min-width: 0; }
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
-#further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
-  background: #faf8f4;
-  color: #2a2520;
-  overflow-wrap: anywhere;
+/* ---------- The shared page layout: exhibit strip, then the end of the page ----------
+   The names the shared rules use, mapped to this lab's hanji palette:
+   --surface is the panel fill (.kpqc-panel), --border the decorative card edge,
+   --text-dim the muted ink (7.24:1 on --surface, 6.57:1 on the page, 6.25:1 on
+   a hovered cell), --accent the Taegukgi navy. The strip's cell lines use
+   --border-strong, the control boundary colour: 3.20:1 on the page, 3.53:1 on a
+   cell, 3.04:1 on a hovered cell.
+   They are set on the content column, not on html: the skip link sits outside
+   it and draws its focus ring with var(--accent, #35d6bb) over the dark top bar,
+   where this navy would be about 1.2:1. */
+.page-column {
+  --surface: #faf8f4;
+  --border: #d4d0c8;
+  --text: #2a2520;
+  --text-dim: #5a5248;
+  --accent: #003478;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: #145b52; text-decoration: underline; text-underline-offset: 0.12em; }
+html[data-theme='dark'] .page-column {
+  --surface: #211e17;
+  --border: #38332a;
+  --text: #ece7da;
+  --text-dim: #b3ab9b;
+  --accent: #7faaee;
+}
 
-html[data-theme='dark'] #further-reading { background: #211e17; color: #ece7da; }
+/* The strip: one jump link per exhibit. */
+.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* A strip link lands the exhibit just under the sticky top bar. */
+#vault,
+#how-it-works,
+#vault-management,
+#research-origin,
+#go-deeper { scroll-margin-top: 5rem; }
+
+/* Further reading, Related demos and the verse, after <main> in the column. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+#further-reading a { color: #145b52; text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
 html[data-theme='dark'] #further-reading a { color: #c5e8df; }
