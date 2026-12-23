@@ -19,6 +19,11 @@
     "reading:write": "node scripts/reading-sync.mjs write",
     "reading:check": "node scripts/reading-sync.mjs check"
   },
+  "readingTargets": [
+    { "file": "README.md", "format": "markdown" },
+    { "file": "../README.md", "format": "markdown" },
+    { "file": "index.html", "format": "html" }
+  ],
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
     "@eslint/js": "^10.0.1",

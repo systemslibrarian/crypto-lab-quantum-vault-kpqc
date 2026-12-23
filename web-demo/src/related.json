@@ -1,0 +1,26 @@
+[
+  {
+    "id": "shamir-gate",
+    "title": "Shamir Gate"
+  },
+  {
+    "id": "silent-tally",
+    "title": "Silent Tally"
+  },
+  {
+    "id": "kyber-vault",
+    "title": "Kyber Vault"
+  },
+  {
+    "id": "scloud-vault",
+    "title": "Scloud+ Vault"
+  },
+  {
+    "id": "threshold-mldsa",
+    "title": "Threshold ML-DSA"
+  },
+  {
+    "id": "kpqc-pair",
+    "title": "KpqC Pair"
+  }
+]

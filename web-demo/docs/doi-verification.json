@@ -110,6 +110,64 @@
       "officialSource": "https://www.rfc-editor.org/info/rfc8018",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8018",
       "editionNote": "The RFC Editor lists K. Moriarty as editor before B. Kaliski and A. Rusch; Crossref deposits only the latter two as authors. Visible citation retains the official editor byline. The cited PBKDF2 specification remains distinct from later RFC updates."
+    },
+    {
+      "catalogId": "CL27716",
+      "doi": "10.1007/978-981-97-1238-0_14",
+      "title": "Security Evaluation on KpqC Round 1 Lattice-Based Algorithms Using Lattice Estimator",
+      "authors": [
+        "Suhri Kim",
+        "Eunmin Lee",
+        "Joohee Lee",
+        "Minju Lee",
+        "Hyuna Noh"
+      ],
+      "year": 2024,
+      "venue": "Information Security and Cryptology – ICISC 2023",
+      "publisher": "Springer",
+      "pages": "261-281",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-981-97-1238-0_14",
+      "note": "OpenAlex has no abstract for this paper; the reading note keeps to the title and states only that SMAUG and HAETAE were first-round KpqC lattice candidates.",
+      "citation": "Suhri Kim, Eunmin Lee, Joohee Lee, Minju Lee, Hyuna Noh. Security Evaluation on KpqC Round 1 Lattice-Based Algorithms Using Lattice Estimator. Information Security and Cryptology – ICISC 2023, Springer, 2024, pp. 261–281.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL8697",
+      "doi": "10.1109/ACCESS.2024.3361316",
+      "title": "KpqBench: Performance and Implementation Security Analysis of KpqC Competition Round 1 Candidates",
+      "authors": [
+        "YongRyeol Choi",
+        "MinGi Kim",
+        "YoungBeom Kim",
+        "JinGyo Song",
+        "JaeHwan Jin",
+        "HeeSeok Kim",
+        "Seog Chung Seo"
+      ],
+      "year": 2024,
+      "venue": "IEEE Access",
+      "volume": "12",
+      "pages": "18606-18626",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/access.2024.3361316",
+      "note": "The reading note follows the OpenAlex abstract: Valgrind, metamorphic testing and constant-time checks of the first-round KpqC implementations. The Master Catalog dates the ePrint version (2023/1437) to 2023; the DOI is the 2024 journal version.",
+      "citation": "YongRyeol Choi, MinGi Kim, YoungBeom Kim, JinGyo Song, JaeHwan Jin, HeeSeok Kim, Seog Chung Seo. KpqBench: Performance and Implementation Security Analysis of KpqC Competition Round 1 Candidates. IEEE Access 12, 2024, pp. 18606–18626.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL14688",
+      "doi": "10.1007/3-540-47721-7_20",
+      "title": "How to Share a Secret with Cheaters",
+      "authors": [
+        "Martin Tompa",
+        "Heather Woll"
+      ],
+      "venue": "Advances in Cryptology — CRYPTO ’86",
+      "publisher": "Springer",
+      "pages": "261-265",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-47721-7_20",
+      "note": "OpenAlex gives 2007, the date of the Springer e-book record; the CRYPTO ’86 proceedings (LNCS 263) appeared in 1987, and the Master Catalog row has no year. OpenAlex has no abstract.",
+      "citation": "Martin Tompa, Heather Woll. How to Share a Secret with Cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, 1987, pp. 261–265.",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }

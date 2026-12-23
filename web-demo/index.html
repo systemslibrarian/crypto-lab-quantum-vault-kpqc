@@ -722,26 +722,38 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction and implementation standards for the envelope’s five documented cryptographic components.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>SMAUG-T construction reference.</strong> Jung Hee Cheon et al. SMAUG (-T), Revisited: Timing-Secure, More Compact, Less Failure. IEEE Access, 2024, pp. 188386-188397. <a href="https://doi.org/10.1109/ACCESS.2024.3511346" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2024.3511346</a>. The published construction reference; the team’s later specifications and implementation versions remain distinct.</li>
-      <li role="listitem"><strong>HAETAE construction reference.</strong> Jung Hee Cheon et al. HAETAE: Shorter Lattice-Based Fiat-Shamir Signatures. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2024, pp. 25-75. <a href="https://doi.org/10.46586/tches.v2024.i3.25-75" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2024.i3.25-75</a>. The published construction reference; the team’s later specifications and implementation versions remain distinct.</li>
-      <li role="listitem"><strong>AES-GCM mode.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. Defining mode specification for the authenticated-encryption step.</li>
-      <li role="listitem"><strong>Threshold secret sharing.</strong> Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. <a href="https://doi.org/10.1145/359168.359176" target="_blank" rel="noopener noreferrer">doi:10.1145/359168.359176</a>. Original construction reference for the threshold-sharing step.</li>
-      <li role="listitem"><strong>Password-based key derivation.</strong> K. Moriarty (editor), B. Kaliski, A. Rusch. PKCS #5: Password-Based Cryptography Specification Version 2.1. RFC 8018, 2017. <a href="https://doi.org/10.17487/RFC8018" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8018</a>. Specification for PBKDF2, used in the password-protection step.</li>
+      <li><strong>SMAUG-T construction reference.</strong> Jung Hee Cheon et al. SMAUG (-T), Revisited: Timing-Secure, More Compact, Less Failure. IEEE Access, 2024, pp. 188386-188397. <a href="https://doi.org/10.1109/ACCESS.2024.3511346" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2024.3511346</a>. The published construction reference; the team’s later specifications and implementation versions remain distinct.</li>
+      <li><strong>HAETAE construction reference.</strong> Jung Hee Cheon et al. HAETAE: Shorter Lattice-Based Fiat-Shamir Signatures. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2024, pp. 25-75. <a href="https://doi.org/10.46586/tches.v2024.i3.25-75" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2024.i3.25-75</a>. The published construction reference; the team’s later specifications and implementation versions remain distinct.</li>
+      <li><strong>Lattice-attack estimates for the KpqC lattice candidates.</strong> Suhri Kim, Eunmin Lee, Joohee Lee, Minju Lee, Hyuna Noh. Security Evaluation on KpqC Round 1 Lattice-Based Algorithms Using Lattice Estimator. Information Security and Cryptology – ICISC 2023, Springer, 2024, pp. 261–281. <a href="https://doi.org/10.1007/978-981-97-1238-0_14" target="_blank" rel="noopener noreferrer">doi:10.1007/978-981-97-1238-0_14</a>. Evaluates the lattice-based first-round KpqC candidates, the round in which SMAUG and HAETAE were submitted, with the lattice estimator, which costs the known lattice attacks for given parameters: the kind of evidence behind the page’s statement that no efficient attack is currently known, though for round-1 parameters rather than the versions this lab runs.</li>
+      <li><strong>Implementation-security tests of the KpqC candidates.</strong> YongRyeol Choi, MinGi Kim, YoungBeom Kim, JinGyo Song, JaeHwan Jin, HeeSeok Kim, Seog Chung Seo. KpqBench: Performance and Implementation Security Analysis of KpqC Competition Round 1 Candidates. IEEE Access 12, 2024, pp. 18606–18626. <a href="https://doi.org/10.1109/ACCESS.2024.3361316" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2024.3361316</a>. Tests the first-round KpqC implementations, SMAUG and HAETAE among them, for bugs with Valgrind and metamorphic testing and for constant-time behaviour against timing attacks; this lab’s disclaimers say its browser WASM has not been shown to be constant-time.</li>
+      <li><strong>AES-GCM mode.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. Defining mode specification for the authenticated-encryption step.</li>
+      <li><strong>Threshold secret sharing.</strong> Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. <a href="https://doi.org/10.1145/359168.359176" target="_blank" rel="noopener noreferrer">doi:10.1145/359168.359176</a>. Original construction reference for the threshold-sharing step.</li>
+      <li><strong>Cheating attack on plain Shamir sharing.</strong> Martin Tompa, Heather Woll. How to Share a Secret with Cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, 1987, pp. 261–265. <a href="https://doi.org/10.1007/3-540-47721-7_20" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-47721-7_20</a>. On Shamir sharing when a shareholder cheats: a false share handed in at reconstruction leads the others to a wrong secret. The README lists this as plain Shamir not detecting bad shares; in this vault, AES-GCM authentication is what rejects the wrong key that results.</li>
+      <li><strong>Password-based key derivation.</strong> K. Moriarty (editor), B. Kaliski, A. Rusch. PKCS #5: Password-Based Cryptography Specification Version 2.1. RFC 8018, 2017. <a href="https://doi.org/10.17487/RFC8018" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8018</a>. Specification for PBKDF2, used in the password-protection step.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
 
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-shamir-gate/">Shamir Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">Silent Tally</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">Kyber Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-scloud-vault/">Scloud+ Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/">Threshold ML-DSA</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kpqc-pair/">KpqC Pair</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
 <footer class="related-footer" style="text-align:center; padding: 1.5rem; font-size: 0.85rem; margin-top: 2rem;">
-      <p style="margin:0 0 0.5rem;">Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-shamir-gate/">crypto-lab-shamir-gate</a>,
-        <a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">crypto-lab-silent-tally</a>,
-        <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">crypto-lab-kyber-vault</a>,
-        <a href="https://systemslibrarian.github.io/crypto-lab-scloud-vault/">crypto-lab-scloud-vault</a>,
-        <a href="https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/">crypto-lab-threshold-mldsa</a>
-      </p>
       <p style="margin:0;"
          data-en="Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31"
          data-ko="그런즉 너희가 먹든지 마시든지 무엇을 하든지 다 하나님의 영광을 위하여 하라. — 고린도전서 10:31">

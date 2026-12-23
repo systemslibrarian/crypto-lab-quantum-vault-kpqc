@@ -53,13 +53,6 @@ npm ci
 npm run dev
 ```
 
-## Related Demos
-- [crypto-lab-shamir-gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/) — Shamir Secret Sharing and Lagrange interpolation, the threshold-split half of this vault.
-- [crypto-lab-silent-tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/) — secret sharing applied to private aggregation over a finite field.
-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM (FIPS 203), the NIST lattice KEM counterpart to SMAUG-T.
-- [crypto-lab-scloud-vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/) — another LWE-based KEM with ternary secrets, for comparison with SMAUG-T.
-- [crypto-lab-threshold-mldsa](https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/) — distributed, threshold post-quantum signing, pairing threshold ideas with PQ signatures.
-
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
@@ -70,12 +63,30 @@ npm run dev
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **SMAUG-T construction reference.** Jung Hee Cheon et al. SMAUG (-T), Revisited: Timing-Secure, More Compact, Less Failure. IEEE Access, 2024, pp. 188386-188397. [doi:10.1109/ACCESS.2024.3511346](https://doi.org/10.1109/ACCESS.2024.3511346). The published construction reference; the team’s later specifications and implementation versions remain distinct.
 - **HAETAE construction reference.** Jung Hee Cheon et al. HAETAE: Shorter Lattice-Based Fiat-Shamir Signatures. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2024, pp. 25-75. [doi:10.46586/tches.v2024.i3.25-75](https://doi.org/10.46586/tches.v2024.i3.25-75). The published construction reference; the team’s later specifications and implementation versions remain distinct.
+- **Lattice-attack estimates for the KpqC lattice candidates.** Suhri Kim, Eunmin Lee, Joohee Lee, Minju Lee, Hyuna Noh. Security Evaluation on KpqC Round 1 Lattice-Based Algorithms Using Lattice Estimator. Information Security and Cryptology – ICISC 2023, Springer, 2024, pp. 261–281. [doi:10.1007/978-981-97-1238-0_14](https://doi.org/10.1007/978-981-97-1238-0_14). Evaluates the lattice-based first-round KpqC candidates, the round in which SMAUG and HAETAE were submitted, with the lattice estimator, which costs the known lattice attacks for given parameters: the kind of evidence behind the page’s statement that no efficient attack is currently known, though for round-1 parameters rather than the versions this lab runs.
+- **Implementation-security tests of the KpqC candidates.** YongRyeol Choi, MinGi Kim, YoungBeom Kim, JinGyo Song, JaeHwan Jin, HeeSeok Kim, Seog Chung Seo. KpqBench: Performance and Implementation Security Analysis of KpqC Competition Round 1 Candidates. IEEE Access 12, 2024, pp. 18606–18626. [doi:10.1109/ACCESS.2024.3361316](https://doi.org/10.1109/ACCESS.2024.3361316). Tests the first-round KpqC implementations, SMAUG and HAETAE among them, for bugs with Valgrind and metamorphic testing and for constant-time behaviour against timing attacks; this lab’s disclaimers say its browser WASM has not been shown to be constant-time.
 - **AES-GCM mode.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). Defining mode specification for the authenticated-encryption step.
 - **Threshold secret sharing.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). Original construction reference for the threshold-sharing step.
+- **Cheating attack on plain Shamir sharing.** Martin Tompa, Heather Woll. How to Share a Secret with Cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, 1987, pp. 261–265. [doi:10.1007/3-540-47721-7_20](https://doi.org/10.1007/3-540-47721-7_20). On Shamir sharing when a shareholder cheats: a false share handed in at reconstruction leads the others to a wrong secret. The README lists this as plain Shamir not detecting bad shares; in this vault, AES-GCM authentication is what rejects the wrong key that results.
 - **Password-based key derivation.** K. Moriarty (editor), B. Kaliski, A. Rusch. PKCS #5: Password-Based Cryptography Specification Version 2.1. RFC 8018, 2017. [doi:10.17487/RFC8018](https://doi.org/10.17487/RFC8018). Specification for PBKDF2, used in the password-protection step.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `web-demo/src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](web-demo/docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Shamir Gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/)
+- [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/)
+- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
+- [Scloud+ Vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/)
+- [Threshold ML-DSA](https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/)
+- [KpqC Pair](https://systemslibrarian.github.io/crypto-lab-kpqc-pair/)
+
+<!-- END GENERATED RELATED DEMOS -->

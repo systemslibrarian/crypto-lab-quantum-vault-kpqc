@@ -16,6 +16,22 @@
     "note": "The published construction reference; the team’s later specifications and implementation versions remain distinct."
   },
   {
+    "label": "Lattice-attack estimates for the KpqC lattice candidates",
+    "citation": "Suhri Kim, Eunmin Lee, Joohee Lee, Minju Lee, Hyuna Noh. Security Evaluation on KpqC Round 1 Lattice-Based Algorithms Using Lattice Estimator. Information Security and Cryptology – ICISC 2023, Springer, 2024, pp. 261–281.",
+    "doi": "10.1007/978-981-97-1238-0_14",
+    "catalogId": "CL27716",
+    "checkedUtc": "2026-12-23",
+    "note": "Evaluates the lattice-based first-round KpqC candidates, the round in which SMAUG and HAETAE were submitted, with the lattice estimator, which costs the known lattice attacks for given parameters: the kind of evidence behind the page’s statement that no efficient attack is currently known, though for round-1 parameters rather than the versions this lab runs."
+  },
+  {
+    "label": "Implementation-security tests of the KpqC candidates",
+    "citation": "YongRyeol Choi, MinGi Kim, YoungBeom Kim, JinGyo Song, JaeHwan Jin, HeeSeok Kim, Seog Chung Seo. KpqBench: Performance and Implementation Security Analysis of KpqC Competition Round 1 Candidates. IEEE Access 12, 2024, pp. 18606–18626.",
+    "doi": "10.1109/ACCESS.2024.3361316",
+    "catalogId": "CL8697",
+    "checkedUtc": "2026-12-23",
+    "note": "Tests the first-round KpqC implementations, SMAUG and HAETAE among them, for bugs with Valgrind and metamorphic testing and for constant-time behaviour against timing attacks; this lab’s disclaimers say its browser WASM has not been shown to be constant-time."
+  },
+  {
     "label": "AES-GCM mode",
     "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
     "doi": "10.6028/NIST.SP.800-38D",
@@ -30,6 +46,14 @@
     "catalogId": "CL3920",
     "checkedUtc": "2026-12-21",
     "note": "Original construction reference for the threshold-sharing step."
+  },
+  {
+    "label": "Cheating attack on plain Shamir sharing",
+    "citation": "Martin Tompa, Heather Woll. How to Share a Secret with Cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, 1987, pp. 261–265.",
+    "doi": "10.1007/3-540-47721-7_20",
+    "catalogId": "CL14688",
+    "checkedUtc": "2026-12-23",
+    "note": "On Shamir sharing when a shareholder cheats: a false share handed in at reconstruction leads the others to a wrong secret. The README lists this as plain Shamir not detecting bad shares; in this vault, AES-GCM authentication is what rejects the wrong key that results."
   },
   {
     "label": "Password-based key derivation",
